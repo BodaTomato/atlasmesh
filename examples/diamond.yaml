@@ -1,0 +1,13 @@
+seed: 2
+nodes:
+  - {name: alice}
+  - {name: bob}
+  - {name: carol}
+  - {name: dave}
+links:
+  - {a: alice, b: bob,   bearer: wifi}
+  - {a: alice, b: carol, bearer: wifi}
+  - {a: bob,   b: dave,  bearer: wifi}
+  - {a: carol, b: dave,  bearer: wifi}
+messages:
+  - {from: alice, to: dave, text: "two paths converge", delivery: RELIABLE}

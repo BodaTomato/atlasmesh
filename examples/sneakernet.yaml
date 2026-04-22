@@ -1,0 +1,20 @@
+seed: 99
+# Two islands connected only by a sneakernet bearer — a volunteer
+# carrying a USB stick between two camps once per hour. Demonstrates
+# the store-and-forward / DTN behaviour.
+nodes:
+  - {name: island-a-lead}
+  - {name: island-a-medic}
+  - {name: island-a-gateway}
+  - {name: courier}
+  - {name: island-b-gateway}
+  - {name: island-b-lead}
+links:
+  - {a: island-a-lead,    b: island-a-gateway, bearer: wifi}
+  - {a: island-a-medic,   b: island-a-gateway, bearer: wifi}
+  - {a: island-a-gateway, b: courier,          bearer: sneakernet}
+  - {a: courier,          b: island-b-gateway, bearer: sneakernet}
+  - {a: island-b-gateway, b: island-b-lead,    bearer: wifi}
+messages:
+  - {from: island-a-medic, to: island-b-lead, text: "critical patient list attached", delivery: BULK}
+  - {from: island-a-lead,  to: island-b-lead, text: "supplies order 2026-04-22",       delivery: RELIABLE}

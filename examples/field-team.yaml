@@ -1,0 +1,26 @@
+seed: 42
+# Eight-person field team: six personal nodes, one solar relay on a nearby
+# roof, one gateway at the base laptop. Mirrors the playbook at
+# docs/deployments/small-field-team.md.
+nodes:
+  - {name: lead}
+  - {name: medic}
+  - {name: logistics}
+  - {name: security1}
+  - {name: security2}
+  - {name: scout}
+  - {name: relay}
+  - {name: gateway}
+links:
+  - {a: lead,      b: relay,   bearer: lora-eu}
+  - {a: medic,     b: relay,   bearer: lora-eu}
+  - {a: logistics, b: relay,   bearer: lora-eu}
+  - {a: security1, b: relay,   bearer: lora-eu}
+  - {a: security2, b: relay,   bearer: lora-eu}
+  - {a: scout,     b: relay,   bearer: lora-eu}
+  - {a: relay,     b: gateway, bearer: wifi}
+messages:
+  - {from: scout,     to: lead,    text: "perimeter clear",       delivery: BEST_EFFORT}
+  - {from: medic,     to: lead,    text: "patient stable",        delivery: RELIABLE}
+  - {from: logistics, to: gateway, text: "supplies at point B",   delivery: RELIABLE}
+  - {from: security1, to: lead,    text: "gate opened",           delivery: BEST_EFFORT}

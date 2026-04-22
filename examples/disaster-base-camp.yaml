@@ -1,0 +1,33 @@
+seed: 7
+# Larger topology inspired by the disaster-response playbook:
+# primary + standby gateway, four relays arranged around the camp,
+# a dozen responders.
+nodes:
+  - {name: gateway-primary}
+  - {name: gateway-standby}
+  - {name: relay-n}
+  - {name: relay-s}
+  - {name: relay-e}
+  - {name: relay-w}
+  - {name: r01}
+  - {name: r02}
+  - {name: r03}
+  - {name: r04}
+  - {name: r05}
+  - {name: r06}
+links:
+  - {a: gateway-primary, b: gateway-standby, bearer: wifi}
+  - {a: gateway-primary, b: relay-n, bearer: wifi}
+  - {a: gateway-primary, b: relay-s, bearer: wifi}
+  - {a: gateway-primary, b: relay-e, bearer: wifi}
+  - {a: gateway-primary, b: relay-w, bearer: wifi}
+  - {a: r01, b: relay-n, bearer: lora-eu}
+  - {a: r02, b: relay-n, bearer: lora-eu}
+  - {a: r03, b: relay-s, bearer: lora-eu}
+  - {a: r04, b: relay-s, bearer: lora-eu}
+  - {a: r05, b: relay-e, bearer: lora-eu}
+  - {a: r06, b: relay-w, bearer: lora-eu}
+messages:
+  - {from: r01, to: gateway-primary, text: "shelter count 42",  delivery: RELIABLE}
+  - {from: r03, to: gateway-primary, text: "water truck arriving", delivery: RELIABLE}
+  - {from: r05, to: gateway-primary, text: "SOS - injury grid C4", delivery: EMERGENCY}

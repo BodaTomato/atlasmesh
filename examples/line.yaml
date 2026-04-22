@@ -1,0 +1,13 @@
+seed: 1
+nodes:
+  - {name: alpha}
+  - {name: beta}
+  - {name: gamma}
+  - {name: delta}
+links:
+  - {a: alpha, b: beta, bearer: wifi}
+  - {a: beta, b: gamma, bearer: wifi}
+  - {a: gamma, b: delta, bearer: wifi}
+messages:
+  - {from: alpha, to: delta, text: "hello, delta", delivery: RELIABLE}
+  - {from: alpha, to: delta, text: "second message", delivery: BEST_EFFORT}
