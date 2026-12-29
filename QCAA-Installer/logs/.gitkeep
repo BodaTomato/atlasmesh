@@ -1,0 +1,3 @@
+# This folder holds one timestamped subfolder per installer run.
+# It is created automatically at runtime. This .gitkeep keeps the
+# (otherwise empty) folder in version control.
